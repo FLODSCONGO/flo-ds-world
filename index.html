@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLO / DS WORLD — Gombe</title>
+<style>
+:root{--bg:#0b0b0c;--panel:#151517;--line:#2b2b30;--gold:#c9a96e;--txt:#f7f5f0;--muted:#aaa8a2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px Arial,sans-serif}button,input,select,textarea{font:inherit}
+.wrap{max-width:1160px;margin:auto;padding:0 20px}header{position:sticky;top:0;z-index:5;background:#0b0b0cf2;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-weight:900;letter-spacing:2px;font-size:21px}.logo span{color:var(--gold)}
+.actions{display:flex;gap:8px;align-items:center}.btn{background:#1b1b1e;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px 13px;cursor:pointer}.btn.gold{background:var(--gold);color:#17130c;border-color:var(--gold);font-weight:700}.btn:hover{filter:brightness(1.12)}
+.hero{padding:65px 0 48px;background:radial-gradient(ellipse at 78% 15%,#9b78402c,transparent 45%),linear-gradient(120deg,#171719,#09090a)}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold}.hero h1{font-size:clamp(38px,7vw,70px);line-height:.98;margin:16px 0;max-width:760px}.hero p{color:#c4c1bb;line-height:1.7;max-width:560px}.location{display:inline-flex;gap:7px;align-items:center;border:1px solid #54452f;border-radius:30px;padding:8px 12px;color:#e4d2b2;font-size:12px;margin-top:8px}
+section{padding:32px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}h2{font-size:24px;margin:0}.muted{color:var(--muted)}
+.gridbrands{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.brand{min-height:78px;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,#222225,#111113);border:1px solid var(--line);border-radius:11px;padding:14px;font-weight:800;letter-spacing:1px;cursor:pointer}.brand:hover{border-color:var(--gold)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.chip{border:1px solid var(--line);background:#171719;color:#ddd;padding:9px 14px;border-radius:30px;cursor:pointer}.chip.active{background:var(--gold);color:#17130c;border-color:var(--gold);font-weight:bold}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.field{background:#171719;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:11px 12px}.search{flex:1;min-width:180px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.product{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden}.product img{width:100%;height:175px;object-fit:cover;background:#242427}.placeholder{height:175px;display:grid;place-items:center;background:linear-gradient(135deg,#29292c,#111);color:#777}.pbody{padding:13px}.pbrand{font-size:10px;color:var(--gold);letter-spacing:1.5px;font-weight:bold}.pname{font-weight:bold;margin:7px 0}.price{font-size:18px;font-weight:800}.stock{font-size:12px;color:#a9c99c;margin-top:6px}.empty{padding:32px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;margin-top:35px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.dialog{width:min(560px,100%);max-height:90vh;overflow:auto;background:#171719;border:1px solid var(--line);border-radius:14px;padding:20px}.dialog h3{margin-top:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid label{font-size:12px;color:var(--muted);display:block}.formgrid input,.formgrid select{width:100%;margin-top:5px}.wide{grid-column:1/-1}.adminlist{display:grid;gap:8px;margin-top:16px}.adminrow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:13px}.small{padding:7px 9px;font-size:12px}
+@media(max-width:760px){.gridbrands{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.nav{height:auto;min-height:66px;flex-wrap:wrap;padding:10px 0}.actions{flex-wrap:wrap}.hero{padding:48px 0 35px}}
+@media(max-width:420px){.wrap{padding:0 14px}.products{gap:9px}.product img,.placeholder{height:140px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style></head>
+<body>
+<header><div class="wrap nav"><div class="logo">FLO <span>/</span> DS <span>WORLD</span></div><div class="actions"><button class="btn" id="langBtn">EN</button><button class="btn" id="currencyBtn">USD / FC</button><button class="btn gold" id="adminBtn">Admin</button></div></div></header>
+<main>
+<div class="hero"><div class="wrap"><div class="eyebrow" id="eyebrow">DISCOVER YOUR WORLD</div><h1 id="heroTitle">Style. Comfort.<br>Everyday living.</h1><p id="heroDesc">Explore the FLO and DS collections, discover your favourite brands and find the products available in our store.</p><div class="location">⌖ <span>Gombe · Kinshasa, D.R. Congo</span></div></div></div>
+<section class="wrap"><div class="head"><div><div class="eyebrow">EXPLORE</div><h2 id="departmentsTitle">Our departments</h2></div></div><div class="chips" id="deptChips"></div><div class="gridbrands" id="brandGrid"></div></section>
+<section class="wrap"><div class="head"><div><div class="eyebrow">THE COLLECTION</div><h2 id="productsTitle">Products</h2></div><span class="muted" id="count"></span></div><div class="toolbar"><input class="field search" id="search" placeholder="Search products..."><select class="field" id="brandFilter"><option value="">All brands</option></select><select class="field" id="sort"><option value="new">Recently added</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div><div class="products" id="products"></div></section>
+</main>
+<footer><div class="wrap">FLO / DS WORLD · Gombe, Kinshasa · Prices displayed in USD and FC. Product availability may change.</div></footer>
+<div class="modal" id="modal"><div class="dialog"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="modalTitle">Admin dashboard</h3><button class="btn" id="closeModal">✕</button></div><p class="muted" id="adminHint">Manage your products. Changes are saved in this browser on this device.</p><div id="adminContent"></div></div></div>
+<script>
+const brands=['NINE WEST','US POLO','SKECHERS','MATRIX HOME','PENTI','PUMA','HAMMER JACK','FERRARI'];
+const initial=[];
+let lang='fr',currency='USD',dept='ALL',brand='';let editing=null;
+const $=id=>document.getElementById(id);
+const t={
+fr:{eyebrow:'DÉCOUVREZ VOTRE UNIVERS',title:'Style. Confort.<br>Au quotidien.',desc:'Explorez les collections FLO et DS, découvrez vos marques préférées et les produits disponibles dans notre magasin.',departments:'Nos départements',products:'Produits',all:'Tout',flo:'FLO',ds:'DS',search:'Rechercher un produit...',recent:'Ajoutés récemment',low:'Prix : croissant',high:'Prix : décroissant',empty:'Aucun produit pour le moment. Revenez bientôt !',available:'En stock',out:'Rupture de stock',admin:'Administration',hint:'Gérez vos produits. Les modifications sont enregistrées dans ce navigateur sur cet appareil.',add:'Ajouter un produit',name:'Nom du produit',department:'Département',select:'Choisir',price:'Prix USD',pricefc:'Prix FC',stock:'Quantité en stock',photo:'URL de la photo (facultatif)',save:'Enregistrer',cancel:'Annuler',edit:'Modifier',delete:'Supprimer',noProducts:'Aucun produit ajouté.'},
+en:{eyebrow:'DISCOVER YOUR WORLD',title:'Style. Comfort.<br>Everyday living.',desc:'Explore the FLO and DS collections, discover your favourite brands and find the products available in our store.',departments:'Our departments',products:'Products',all:'All',flo:'FLO',ds:'DS',search:'Search products...',recent:'Recently added',low:'Price: low to high',high:'Price: high to low',empty:'No products yet. Check back soon!',available:'In stock',out:'Out of stock',admin:'Admin dashboard',hint:'Manage your products. Changes are saved in this browser on this device.',add:'Add product',name:'Product name',department:'Department',select:'Choose',price:'Price USD',pricefc:'Price FC',stock:'Stock quantity',photo:'Photo URL (optional)',save:'Save product',cancel:'Cancel',edit:'Edit',delete:'Delete',noProducts:'No products added yet.'}
+};
+let products=JSON.parse(localStorage.getItem('flods_products')||'[]');
+function tr(k){return t[lang][k]||k}
+function save(){localStorage.setItem('flods_products',JSON.stringify(products))}
+function money(p){let v=currency==='USD'?p.usd:p.fc;return currency==='USD'?'$'+Number(v||0).toLocaleString('en-US'):'FC '+Number(v||0).toLocaleString('en-US')}
+function render(){
+$('langBtn').textContent=lang==='fr'?'EN':'FR';$('currencyBtn').textContent=currency==='USD'?'USD / FC':'FC / USD';
+$('eyebrow').textContent=tr('eyebrow');$('heroTitle').innerHTML=tr('title');$('heroDesc').textContent=tr('desc');$('departmentsTitle').textContent=tr('departments');$('productsTitle').textContent=tr('products');$('search').placeholder=tr('search');
+$('sort').options[0].text=tr('recent');$('sort').options[1].text=tr('low');$('sort').options[2].text=tr('high');$('adminBtn').textContent=tr('admin');
+$('deptChips').innerHTML=[['ALL',tr('all')],['FLO','FLO'],['DS','DS']].map(([v,l])=>`<button class="chip ${dept===v?'active':''}" data-dept="${v}">${l}</button>`).join('');
+$('deptChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{dept=b.dataset.dept;brand='';$('brandFilter').value='';render()});
+$('brandGrid').innerHTML=(dept==='FLO'?['FLO']:dept==='DS'?brands:['FLO',...brands]).map(b=>`<div class="brand" data-brand="${b}">${b}</div>`).join('');
+$('brandGrid').querySelectorAll('.brand').forEach(b=>b.onclick=()=>{if(b.dataset.brand==='FLO'){dept='FLO';brand=''}else{dept='DS';brand=b.dataset.brand}$('brandFilter').value=brand;render();$('products').scrollIntoView({behavior:'smooth'})});
+$('brandFilter').innerHTML='<option value="">All brands</option>'+brands.map(b=>`<option>${b}</option>`).join('');$('brandFilter').value=brand;
+let list=products.filter(p=>(dept==='ALL'||p.dept===dept)&&(!brand||p.brand===brand)&&(`${p.name} ${p.brand}`.toLowerCase().includes($('search').value.toLowerCase())));
+if($('sort').value==='low')list.sort((a,b)=>a.usd-b.usd);if($('sort').value==='high')list.sort((a,b)=>b.usd-a.usd);
+$('count').textContent=list.length+' items';
+$('products').innerHTML=list.length?list.map(p=>`<article class="product">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="this.style.display='none'">`:`<div class="placeholder">FLO / DS</div>`}<div class="pbody"><div class="pbrand">${esc(p.brand)}</div><div class="pname">${esc(p.name)}</div><div class="price">${money(p)}</div><div class="stock">${p.stock>0?tr('available')+' · '+p.stock:tr('out')}</div></div></article>`).join(''):`<div class="empty" style="grid-column:1/-1">${tr('empty')}</div>`;
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('langBtn').onclick=()=>{lang=lang==='fr'?'en':'fr';render()};
+$('currencyBtn').onclick=()=>{currency=currency==='USD'?'FC':'USD';render()};
+$('search').oninput=render;$('brandFilter').onchange=e=>{brand=e.target.value;render()};$('sort').onchange=render;
+$('adminBtn').onclick=()=>openAdmin();$('closeModal').onclick=()=> $('modal').classList.remove('show');
+function openAdmin(){ $('modalTitle').textContent=tr('admin');$('adminHint').textContent=tr('hint');$('modal').classList.add('show');adminHome()}
+function adminHome(){
+$('adminContent').innerHTML=`<button class="btn gold" id="addBtn">＋ ${tr('add')}</button><div class="adminlist">${products.length?products.map((p,i)=>`<div class="adminrow"><span><b>${esc(p.name)}</b><br><span class="muted">${esc(p.dept)} · ${esc(p.brand)} · ${p.stock} units</span></span><span><button class="btn small" data-edit="${i}">${tr('edit')}</button> <button class="btn small" data-del="${i}">${tr('delete')}</button></span></div>`).join(''):`<p class="muted">${tr('noProducts')}</p>`}</div>`;
+$('addBtn').onclick=()=>productForm();$('adminContent').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>productForm(+b.dataset.edit));$('adminContent').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm(tr('delete')+'?')){products.splice(+b.dataset.del,1);save();adminHome();render()}})
+}
+function productForm(index=null){
+let p=index===null?{name:'',dept:'FLO',brand:'FLO',usd:'',fc:'',stock:0,photo:''}:products[index];
+$('adminContent').innerHTML=`<div class="formgrid"><label class="wide">${tr('name')}<input class="field" id="fName" value="${esc(p.name)}"></label><label>${tr('department')}<select class="field" id="fDept"><option value="FLO">FLO</option><option value="DS">DS</option></select></label><label>Brand<select class="field" id="fBrand"><option value="FLO">FLO</option>${brands.map(b=>`<option>${b}</option>`).join('')}</select></label><label>${tr('price')}<input class="field" id="fUsd" type="number" min="0" step=".01" value="${p.usd}"></label><label>${tr('pricefc')}<input class="field" id="fFc" type="number" min="0" step="1" value="${p.fc}"></label><label>${tr('stock')}<input class="field" id="fStock" type="number" min="0" step="1" value="${p.stock}"></label><label class="wide">${tr('photo')}<input class="field" id="fPhoto" value="${esc(p.photo)}"></label></div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn gold" id="saveProduct">${tr('save')}</button><button class="btn" id="back">${tr('cancel')}</button></div>`;
+$('fDept').value=p.dept;$('fBrand').value=p.brand;
+$('fDept').onchange=()=>{if($('fDept').value==='FLO')$('fBrand').value='FLO';else if($('fBrand').value==='FLO')$('fBrand').value=brands[0]};
+$('saveProduct').onclick=()=>{let item={name:$('fName').value.trim(),dept:$('fDept').value,brand:$('fBrand').value,usd:Number($('fUsd').value),fc:Number($('fFc').value),stock:Math.max(0,Number($('fStock').value)),photo:$('fPhoto').value.trim()};if(!item.name){alert('Enter a product name');return}if(item.dept==='FLO')item.brand='FLO';if(index===null)products.unshift(item);else products[index]=item;save();adminHome();render()};
+$('back').onclick=adminHome;
+}
+render();
+</script></body></html>
